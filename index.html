@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpongeBob Tertawa</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #FEE440, #FFB347);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+  }
+
+  .spongebob {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    background: #FFEB3B;
+    border-radius: 25px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    animation: bounce 2s infinite;
+  }
+
+  /* Mata */
+  .eye {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    border: 3px solid #333;
+    position: relative;
+    margin: 0 10px;
+    overflow: hidden;
+  }
+  .eye::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 14px;
+    height: 14px;
+    background: black;
+    border-radius: 50%;
+    animation: eye-move 2s infinite;
+  }
+
+  .eyes {
+    display: flex;
+    margin-bottom: 15px;
+  }
+
+  /* Mulut tertawa */
+  .mouth {
+    width: 120px;
+    height: 60px;
+    background: #D84315;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+    position: relative;
+    overflow: hidden;
+    animation: laugh 1.2s infinite;
+    box-shadow: inset 0 -10px 10px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Gigi */
+  .teeth {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 25px;
+    background: white;
+    border-radius: 0 0 15px 15px;
+    border: 2px solid #bbb;
+    display: flex;
+  }
+
+  .tooth {
+    flex: 1;
+    border-left: 1px solid #bbb;
+  }
+
+  .tooth:first-child {
+    border-left: none;
+  }
+
+  /* Pesan hahaha */
+  .hahaha {
+    margin-top: 30px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #E65100;
+    animation: fadeInOut 2.4s infinite;
+    user-select: none;
+  }
+
+  /* Animations */
+  @keyframes laugh {
+    0%, 100% {
+      height: 60px;
+    }
+    50% {
+      height: 90px;
+    }
+  }
+
+  @keyframes eye-move {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes fadeInOut {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="spongebob" role="img" aria-label="Animasi SpongeBob tertawa">
+  <div class="eyes">
+    <div class="eye"></div>
+    <div class="eye"></div>
+  </div>
+  <div class="mouth">
+    <div class="teeth">
+      <div class="tooth"></div>
+      <div class="tooth"></div>
+      <div class="tooth"></div>
+      <div class="tooth"></div>
+      <div class="tooth"></div>
+    </div>
+  </div>
+</div>
+
+<div class="hahaha">hahaha</div>
+
+</body>
+</html>
